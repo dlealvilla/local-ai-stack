@@ -1,0 +1,63 @@
+# Lightweight plugin defaults.
+# Server mode keeps using config/defaults.toml through ./ai.
+# This file is packaged with local-ai-stack and is not the GPU stack config.
+
+[platform]
+data_root = ""
+stage = "lightweight"
+
+[frontend]
+provider = "none"
+version = ""
+enabled = false
+
+[gateway]
+provider = "builtin_proxy"
+upstream_base_url = ""
+api_key = ""
+upstream_api_key = ""
+serve_model_list = true
+request_usage_on_stream = true
+
+[inference]
+provider = "local"
+version = ""
+served_model_name = "local-llm"
+tool_calling = false
+upstream_model = ""
+
+[model]
+selection = "qwen3:0.6b"
+
+[performance]
+profile = "interactive"
+context_length = 8192
+gpu_memory_utilization = 0.0
+concurrency = 1
+
+[network]
+api_exposure = "private"
+frontend_host = "127.0.0.1"
+frontend_port = 3000
+inference_host = "127.0.0.1"
+inference_port = 11434
+api_host = "127.0.0.1"
+api_port = 4000
+
+[runtime]
+executor = "process"
+
+[analytics]
+enabled = true
+provider = "partitioned_jsonl"
+usage_events_path = "data/analytics/usage-events.jsonl"
+usage_events_dir = "data/analytics/usage"
+local_retention_days = 7
+export_enabled = false
+export_provider = "disabled"
+
+[plugin]
+default_ollama_model = "qwen3:0.6b"
+default_llama_hf_repo = "Qwen/Qwen3-0.6B-GGUF"
+llama_server_port = 8080
+probe_timeout_seconds = 0.4

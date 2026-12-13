@@ -1,6 +1,6 @@
 # Contributing to Local AI Stack
 
-Thanks for wanting to help! Local AI Stack runs private AI on your own GPU servers. Contributions of any size are welcome, from docs and tests to new adapters.
+Thanks for wanting to help! Local AI Stack runs a local OpenAI-compatible endpoint for apps and agents, and a GPU server mode for Linux hosts with NVIDIA. Contributions of any size are welcome, from docs and tests to new adapters.
 
 ## Getting started
 
@@ -26,7 +26,7 @@ No extra packages are required for the unit tests (stdlib only). `pytest` also w
 
 **Good fits without a GPU:** CLI argument parsing, docs and README fixes, health/preflight probes that use fakes, and adding or tightening unit tests.
 
-**Honest limit:** there is no full-stack dry-run mode yet. `./ai start` and the real inference path still need a Linux host with an NVIDIA GPU.
+**Honest limit:** `./ai start` and the vLLM path still need a Linux host with an NVIDIA GPU. The lightweight plugin can front a running Ollama or llama-server on CPU-only Linux or macOS (`local-ai-stack serve`). Unit tests need neither.
 
 ## Picking something to work on
 
