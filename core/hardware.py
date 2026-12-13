@@ -125,8 +125,15 @@ def get_nvidia_gpus():
 
 
 def get_storage(path=None):
+    explicit = path is not None or "AI_DATA_ROOT" in os.environ
     if path is None:
         path = os.environ.get("AI_DATA_ROOT", "/workspace")
+
+    # The historical default is /workspace. Laptops and CI runners do not
+    # have that directory, and doctor / agent-info must still run.
+    if not explicit and not os.path.isdir(path):
+        fallback = os.getcwd()
+        path = fallback if os.path.isdir(fallback) else os.path.abspath(os.sep)
 
     total, used, free = shutil.disk_usage(path)
 

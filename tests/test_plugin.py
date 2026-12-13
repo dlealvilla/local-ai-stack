@@ -13,6 +13,7 @@ from core.hardware import (
     build_compute_profile,
     cpu_model_from_proc,
     get_cpu_model,
+    get_storage,
     inspect_hardware,
 )
 from local_ai_stack.agent_info import build_agent_info
@@ -164,6 +165,26 @@ class HardwareProfileTests(unittest.TestCase):
         self.assertIn("gpus", profile)
         self.assertIn("compute", profile)
         self.assertIn(profile["compute"]["recommended_backend"], {"cpu", "cuda", "metal"})
+
+    def test_storage_uses_the_working_directory_when_workspace_is_missing(self):
+        real_isdir = os.path.isdir
+
+        def isdir(path):
+            if path == "/workspace":
+                return False
+            return real_isdir(path)
+
+        with patch.dict(os.environ, {}, clear=False), patch(
+            "core.hardware.os.path.isdir",
+            side_effect=isdir,
+        ), patch("core.hardware.os.getcwd", return_value="/tmp"):
+            os.environ.pop("AI_DATA_ROOT", None)
+            storage = get_storage()
+        self.assertEqual("/tmp", storage["path"])
+        self.assertGreater(storage["total_gb"], 0)
+
+        with self.assertRaises(FileNotFoundError):
+            get_storage("/no/such/local-ai-stack-path")
 
 
 class SnippetTests(unittest.TestCase):
