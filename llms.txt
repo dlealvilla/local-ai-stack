@@ -1,0 +1,23 @@
+# Local AI Stack
+
+> Local OpenAI-compatible endpoint for apps and agents. A lightweight plugin fronts Ollama or llama.cpp on macOS and Linux, including CPU-only machines. Server mode runs vLLM on a Linux NVIDIA host. Prompts stay on the machine.
+
+Install from a checkout of the repository, then run `local-ai-stack agent-info --json`. The package is not on PyPI yet.
+
+## Docs
+
+- [README](https://github.com/dlealvilla/local-ai-stack/blob/main/README.md): product overview on the default branch
+- [For AI agents and apps](https://github.com/dlealvilla/local-ai-stack/blob/local-ai-for-apps-and-agents/README.md#for-ai-agents-and-apps): install, `agent-info --json`, and SDK snippets
+- [AGENTS.md](https://github.com/dlealvilla/local-ai-stack/blob/local-ai-for-apps-and-agents/AGENTS.md): how to work in this repository
+- [Contributing](https://github.com/dlealvilla/local-ai-stack/blob/main/CONTRIBUTING.md): tests without a GPU, and the vLLM limit
+- [Roadmap](https://github.com/dlealvilla/local-ai-stack/blob/main/docs/ROADMAP.md): completed phases and what is next for server mode
+- [Security](https://github.com/dlealvilla/local-ai-stack/blob/main/SECURITY.md): how to report a vulnerability
+
+## Optional
+
+- [Ollama OpenAI compatibility](https://docs.ollama.com/openai): one backend the plugin can front
+- [llama.cpp server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md): the other backend
+- [OpenAI-compatible providers in the AI SDK](https://sdk.vercel.ai/providers/openai-compatible-providers): `createOpenAICompatible`
+- [LangChain ChatOpenAI](https://docs.langchain.com/oss/python/integrations/chat/openai): `base_url` and `OPENAI_API_BASE`
+- [AGENTS.md format](https://agents.md): the agent instruction file this repo and `init-agent` use
+- [llms.txt specification](https://llmstxt.org): this file

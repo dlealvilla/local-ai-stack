@@ -13,6 +13,16 @@ enabled = true
 # Future providers may include LiteLLM or another implementation.
 provider = "builtin_proxy"
 
+# Optional. When empty, the gateway proxies to inference_host:inference_port.
+# upstream_base_url = ""
+# Optional client bearer token. Empty disables auth. LOCAL_AI_API_KEY overrides it.
+# api_key = ""
+# Ask backends for streamed token counts. Off here so server-mode request
+# bodies stay unchanged. The lightweight plugin turns this on.
+# request_usage_on_stream = false
+# Answer GET /v1/models in the gateway. Off here so server mode keeps proxying.
+# serve_model_list = false
+
 [inference]
 provider = "vllm"
 version = "0.10.2"
